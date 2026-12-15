@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffet Speaking Practice</title>
+<style>
+:root{--lav:#e6dcff;--lav2:#b9a3f5;--lav3:#7b5fd6;--cream:#fff8ec;--pink:#ffd9e6;--pink2:#f59bbb;--yel:#fff1b8;--yel2:#f4cf5a;--ink:#3b3354;--mint:#d6f5e6;--mint2:#52b788;--red:#ef8a8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Nunito,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(135deg,var(--cream),#fdeefa 60%,var(--lav));color:var(--ink);font-size:20px;min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.95);backdrop-filter:blur(6px);border-bottom:3px solid var(--lav2);padding:10px 18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.logo{font-weight:800;font-size:24px;color:var(--lav3);margin-right:8px}
+button{font:inherit;cursor:pointer;border:none;border-radius:16px;padding:10px 18px;background:var(--lav);color:var(--ink);font-weight:700;transition:.15s;box-shadow:0 3px 0 var(--lav2)}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px);box-shadow:none}
+button.on{background:var(--lav3);color:#fff;box-shadow:0 3px 0 #5a43a8}
+button.pri{background:var(--pink2);color:#fff;box-shadow:0 3px 0 #d0709a}
+button.yel{background:var(--yel);box-shadow:0 3px 0 var(--yel2)}
+button.good{background:var(--mint);box-shadow:0 3px 0 var(--mint2)}button.good.sel{background:var(--mint2);color:#fff}
+button.again{background:var(--pink);box-shadow:0 3px 0 var(--pink2)}button.again.sel{background:var(--pink2);color:#fff}
+button.ico{padding:4px 10px;border-radius:12px;font-size:18px;box-shadow:none;background:#fff;border:2px solid var(--lav)}
+button.ico.vi{font-size:14px}
+select{font:inherit;font-size:17px;padding:8px 10px;border-radius:12px;border:2px solid var(--lav2);background:#fff;color:var(--ink)}
+label.sw{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;cursor:pointer;background:#fff;padding:6px 12px;border-radius:14px;border:2px solid var(--lav)}
+label.sw input{width:20px;height:20px;accent-color:var(--lav3)}
+main{max-width:1280px;margin:0 auto;padding:20px 18px 60px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,var(--pink),var(--yel));border-radius:28px;padding:24px 32px;margin-bottom:22px;border:3px solid #fff;box-shadow:0 8px 24px rgba(123,95,214,.18)}
+.hero h1{margin:0 0 6px;font-size:34px;color:var(--lav3)}
+.hero p{margin:0;font-size:19px}
+.scene{font-size:54px;letter-spacing:6px;white-space:nowrap}
+.roles{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.chip{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px;border:2px solid var(--lav)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:#fff;border-radius:24px;padding:18px;border:3px solid var(--lav);box-shadow:0 6px 0 var(--lav2);display:flex;flex-direction:column;gap:8px}
+.card .em{font-size:52px;text-align:center;background:var(--cream);border-radius:18px;padding:6px}
+.card h3{margin:0;font-size:21px;color:var(--lav3)}
+.card .d{font-size:16px;flex:1}
+.card .num{display:inline-block;background:var(--yel);border-radius:10px;padding:2px 10px;font-weight:800;font-size:15px;width:max-content}
+.card.sp{background:var(--yel);border-color:var(--yel2);box-shadow:0 6px 0 var(--yel2)}
+.card.sp2{background:var(--pink);border-color:var(--pink2);box-shadow:0 6px 0 var(--pink2)}
+.prog{font-size:14px;font-weight:700;color:#6a5f8c}
+.panel{background:#fff;border-radius:26px;padding:22px;border:3px solid var(--lav);margin-bottom:18px;box-shadow:0 6px 0 var(--lav2)}
+.teacher{background:var(--yel);border-radius:22px;padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;border:3px solid var(--yel2)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font-size:20px;padding:12px 22px}
+h2{margin:0 0 4px;color:var(--lav3)}
+.sub{font-size:17px;margin-bottom:14px}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.phr div.p{background:var(--cream);border-radius:16px;padding:10px 14px;border:2px dashed var(--lav2)}
+.vi-t{color:#c0397a;font-size:17px;margin-top:4px}
+b{color:var(--lav3);background:linear-gradient(transparent 55%,var(--yel) 55%)}
+.bub{max-width:760px;border-radius:22px;padding:12px 16px;margin:8px 0;position:relative;font-size:21px}
+.bub.c{background:var(--pink);border-bottom-left-radius:4px;margin-right:auto}
+.bub.s{background:var(--lav);border-bottom-right-radius:4px;margin-left:auto}
+.who{font-size:14px;font-weight:800;opacity:.75;margin-bottom:2px}
+.hid{background:repeating-linear-gradient(45deg,#f1ecff,#f1ecff 10px,#e6dcff 10px,#e6dcff 20px);color:#8a7fb0;text-align:center;cursor:pointer;font-size:17px;font-weight:700;border:2px dashed var(--lav2)}
+.big{font-size:30px;font-weight:800;line-height:1.3}
+.cust{background:var(--pink);border-radius:24px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+.cust .av{font-size:54px}
+.stu{background:var(--cream);border:3px dashed var(--lav2);border-radius:22px;padding:22px;margin:16px 0;text-align:center;font-size:23px;color:#8a7fb0;font-weight:700}
+.box{border-radius:20px;padding:14px 18px;margin:12px 0}
+.box.hint{background:var(--yel);border:2px solid var(--yel2)}
+.box.model{background:var(--mint);border:2px solid var(--mint2)}
+.kw{display:inline-block;background:#fff;border:2px solid var(--yel2);border-radius:999px;padding:4px 14px;margin:3px;font-weight:700;font-size:19px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--lav);border:2px solid var(--lav2)}
+.dot.cur{background:var(--lav3);transform:scale(1.3)}.dot.g{background:var(--mint2)}.dot.a{background:var(--pink2)}
+.dish{background:var(--cream);border-radius:18px;padding:12px;border:2px solid var(--lav)}
+.dish h4{margin:0 0 6px;font-size:19px}
+.ing{display:inline-block;background:#fff;border-radius:10px;padding:2px 9px;margin:2px;font-size:16px;border:1px solid var(--lav2)}
+.warn{background:#fff0f0;border:3px solid var(--red);border-radius:18px;padding:12px 16px;margin-bottom:14px;font-weight:700}
+.timer{height:18px;background:var(--lav);border-radius:99px;overflow:hidden;margin:10px 0}
+.timer>i{display:block;height:100%;background:var(--pink2);width:100%;transition:width .1s linear}
+.tnum{font-size:44px;font-weight:800;color:var(--lav3);text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:14px;z-index:50;font-size:16px}
+.done{text-align:center;font-size:26px;padding:30px}
+@media(max-width:800px){body{font-size:17px}.hero{flex-direction:column;text-align:center}.hero h1{font-size:26px}.scene{font-size:38px;white-space:normal}.big{font-size:24px}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <span class="logo">🍽️ Buffet Speaking</span>
+ <button data-a="home">🏠 Home</button>
+ <button data-a="quick">⚡ Quick Response</button>
+ <button data-a="random">🎲 Random Role-play</button>
+ <span style="flex:1"></span>
+ <label class="sw"><input type="checkbox" id="sVi"> 🇻🇳 Vietnamese</label>
+ <select id="sAcc" title="Voice accent"><option value="US">🔊 US voice</option><option value="UK">🔊 UK voice</option></select>
+ <select id="sRate" title="Speed"><option value="0.7">Speed: slow</option><option value="0.9">Speed: normal</option><option value="1.05">Speed: fast</option></select>
+ <select id="sDiff" title="Level"><option value="easy">Level: Easy</option><option value="hard">Level: Hard</option></select>
+ <label class="sw"><input type="checkbox" id="sAuto"> Auto-read</label>
+</div></header>
+<main id="app"></main>
+<div id="toast" class="toast" style="display:none"></div>
+
+<script>
+/* ============ DATA ============ */
+// turn format: [customer, customerVI, staff, staffVI, keywords, structure]
+const S=[
+{id:1,em:"🛎️",t:"Greeting and Seating Customers",vi:"Chào đón và xếp chỗ cho khách",d:"A customer arrives at the buffet restaurant.",
+ ph:[["**Welcome to** our restaurant.","Chào mừng quý khách đến nhà hàng."],["**How many people are there in** your group?","Nhóm mình có mấy người ạ?"],["**Right this way**, please.","Mời quý khách đi lối này."],["Please **have a seat**.","Mời quý khách ngồi."],["**Here is** your menu.","Đây là thực đơn của quý khách."]],
+ q:[["Hi! Do you have a table for two?","Chào! Nhà hàng còn bàn cho hai người không?"],["Can we sit near the window?","Chúng tôi ngồi gần cửa sổ được không?"],["Is this table available?","Bàn này còn trống không?"]],
+ dlg:[
+ ["Hi! Do you have a table for two?","Chào! Còn bàn cho hai người không?","**Welcome to** our restaurant! Yes, we do.","Chào mừng quý khách! Dạ còn ạ.","welcome · yes","Welcome to ... Yes, we do."],
+ ["Great! Can we sit near the window?","Tuyệt! Chúng tôi ngồi gần cửa sổ được không?","Of course. **Right this way**, please.","Dĩ nhiên rồi. Mời quý khách đi lối này.","of course · this way","Of course. Right this way, please."],
+ ["Is this table available?","Bàn này còn trống không?","Yes, it is. Please **have a seat**.","Dạ còn. Mời quý khách ngồi.","yes · seat","Yes, it is. Please have a seat."],
+ ["Thank you. It's a nice table.","Cảm ơn. Bàn đẹp quá.","You're welcome. **Here is** your menu.","Không có gì ạ. Đây là thực đơn của quý khách.","welcome · menu","You're welcome. Here is your menu."],
+ ["Thanks. Is the buffet open now?","Cảm ơn. Buffet đã mở chưa?","Yes, it is open now. Enjoy your meal!","Dạ mở rồi ạ. Chúc quý khách ngon miệng!","open · enjoy","Yes, it is open now. Enjoy ..."],
+ ["Thank you very much!","Cảm ơn rất nhiều!","My pleasure!","Rất hân hạnh ạ!","pleasure","My pleasure!"]],
+ dr:[
+ ["Hello! We would like to eat here.","Xin chào! Chúng tôi muốn ăn ở đây.","**Welcome to** our restaurant! **How many people are there in** your group?","Chào mừng quý khách! Nhóm mình có mấy người ạ?","welcome · how many · group","Welcome to ... How many people are there in ...?"],
+ ["Hi! Do you have a table for two?","Chào! Còn bàn cho hai người không?","**Welcome to** our restaurant! Yes, we do. **Right this way**, please.","Chào mừng quý khách! Dạ còn. Mời đi lối này.","welcome · yes · this way","Welcome to ... Yes, we do. Right this way, please."],
+ ["Can we sit near the window?","Chúng tôi ngồi gần cửa sổ được không?","Of course. **Right this way**, please.","Dĩ nhiên ạ. Mời đi lối này.","of course · this way","Of course. Right this way, please."],
+ ["Is this table available?","Bàn này còn trống không?","Yes, it is. Please **have a seat**.","Dạ còn ạ. Mời quý khách ngồi.","yes · have a seat","Yes, it is. Please have a seat."],
+ ["Can I see the menu?","Cho tôi xem thực đơn được không?","Sure. **Here is** your menu.","Dạ được. Đây là thực đơn của quý khách.","sure · here is","Sure. Here is your ..."]],
+ tk:[["You are a restaurant staff member. Two customers arrive. Welcome them, ask about their group and show them to a table.","Bạn là nhân viên nhà hàng. Hai khách đến. Hãy chào đón, hỏi số người và dẫn họ đến bàn.","Welcome to our restaurant! How many people are there in your group? Right this way, please. Please have a seat. Here is your menu.","Chào mừng quý khách! Nhóm mình có mấy người ạ? Mời đi lối này. Mời ngồi. Đây là thực đơn.","welcome · how many · right this way"]]},
+
+{id:2,em:"💰",t:"Explaining Buffet Rules",vi:"Giải thích quy định buffet",d:"A customer asks about the price, the time and the rules.",
+ ph:[["The buffet **costs** ... **per person**.","Buffet giá ... một người."],["**You have** 90 minutes **for the buffet**.","Quý khách có 90 phút dùng buffet."],["**You can serve yourself**.","Quý khách có thể tự phục vụ."],["**You can come back for** more food.","Quý khách có thể lấy thêm đồ ăn."],["**Please take only what you can eat**.","Xin hãy chỉ lấy lượng quý khách ăn được."],["**Outside food isn't allowed**.","Không được mang đồ ăn từ bên ngoài vào."]],
+ q:[["How much is the buffet?","Buffet giá bao nhiêu?"],["Is there a time limit?","Có giới hạn thời gian không?"],["Can I come back for more food?","Tôi có thể lấy thêm đồ ăn không?"],["Can I take the food home?","Tôi mang đồ ăn về được không?"]],
+ dlg:[
+ ["Hi. How much is the buffet?","Chào. Buffet giá bao nhiêu?","The buffet **costs** 299,000 dong **per person**.","Buffet giá 299.000 đồng một người ạ.","costs · per person","The buffet costs ... per person."],
+ ["Is there a time limit?","Có giới hạn thời gian không?","Yes, there is. **You have** 90 minutes **for the buffet**.","Dạ có. Quý khách có 90 phút dùng buffet.","yes · 90 minutes","Yes, there is. You have ... minutes."],
+ ["OK. How does it work?","Được. Buffet hoạt động thế nào?","**You can serve yourself.** Please take a plate and choose your food.","Quý khách có thể tự phục vụ. Hãy lấy đĩa và chọn món.","serve yourself · plate","You can serve yourself."],
+ ["Can I come back for more food?","Tôi có thể lấy thêm đồ ăn không?","Yes, of course. **You can come back for** more food.","Dạ được. Quý khách có thể lấy thêm ạ.","yes · come back","Yes. You can come back for more food."],
+ ["Can I take the food home?","Tôi mang đồ ăn về được không?","I'm sorry, you can't. **Please take only what you can eat.**","Xin lỗi, không được ạ. Xin hãy lấy vừa đủ ăn.","sorry · only what you can eat","I'm sorry, you can't. Please take only ..."],
+ ["I see. Can I bring my own snacks?","Tôi hiểu. Tôi mang đồ ăn vặt riêng được không?","I'm sorry, **outside food isn't allowed.**","Xin lỗi, không được mang đồ ăn bên ngoài vào ạ.","sorry · outside food","I'm sorry, outside food isn't allowed."],
+ ["OK, no problem. Thank you!","Được, không sao. Cảm ơn!","You're welcome. Enjoy your meal!","Không có gì ạ. Chúc quý khách ngon miệng!","welcome · enjoy","You're welcome. Enjoy ..."]],
+ dr:[
+ ["How much is the buffet?","Buffet giá bao nhiêu?","The buffet **costs** 299,000 dong **per person**.","Buffet giá 299.000 đồng một người ạ.","costs · per person","The buffet costs ... per person."],
+ ["Is there a time limit?","Có giới hạn thời gian không?","Yes, there is. **You have** 90 minutes **for the buffet**.","Dạ có. Quý khách có 90 phút.","yes · 90 minutes","Yes, there is. You have ... minutes."],
+ ["Can I serve myself?","Tôi có thể tự lấy đồ ăn không?","Yes, **you can serve yourself**.","Dạ được, quý khách có thể tự phục vụ.","yes · serve yourself","Yes, you can serve yourself."],
+ ["Can I come back for more food?","Tôi có thể lấy thêm đồ ăn không?","Yes, of course. **You can come back for** more food.","Dạ được. Quý khách có thể lấy thêm.","yes · come back","Yes. You can come back for ..."],
+ ["Can I take the food home?","Tôi mang đồ ăn về được không?","I'm sorry, you can't. **Please take only what you can eat.**","Xin lỗi, không được. Xin hãy lấy vừa đủ ăn.","sorry · only what you can eat","I'm sorry, you can't. Please take only ..."],
+ ["Can I bring my own food?","Tôi mang đồ ăn riêng vào được không?","I'm sorry, **outside food isn't allowed.**","Xin lỗi, không được mang đồ ăn bên ngoài vào.","sorry · outside food","I'm sorry, outside food isn't allowed."]],
+ tk:[["A customer asks about the price and the time limit. Explain the buffet rules.","Khách hỏi giá và thời gian. Hãy giải thích quy định buffet.","The buffet costs 299,000 dong per person. You have 90 minutes for the buffet. You can serve yourself and come back for more food.","Buffet giá 299.000 đồng một người. Quý khách có 90 phút. Quý khách tự phục vụ và có thể lấy thêm.","costs · 90 minutes · serve yourself"],
+     ["A customer wants to take food home. Politely explain the rule.","Khách muốn mang đồ ăn về. Hãy giải thích quy định lịch sự.","I'm sorry, but you can't take the food home. Please take only what you can eat.","Xin lỗi, quý khách không thể mang đồ ăn về. Xin hãy lấy vừa đủ ăn.","sorry · take only what you can eat"]]},
+
+{id:3,em:"🍤",t:"Explaining Food Ingredients",vi:"Giải thích nguyên liệu món ăn",d:"A customer asks what is in the dishes. Use the 7 dishes on the buffet.",
+ ph:[["**It's made with** shrimp and rice paper.","Món này được làm từ tôm và bánh tráng."],["**It contains** butter and eggs.","Món này có bơ và trứng."],["**It comes with** bread.","Món này đi kèm bánh mì."],["**It is served with** mashed potato.","Món này được dùng kèm khoai tây nghiền."]],
+ q:[["What's in this dish?","Món này có gì vậy?"],["What is this made with?","Món này được làm từ gì?"],["Does it contain garlic?","Món này có tỏi không?"],["Does it come with bread?","Món này có kèm bánh mì không?"],["Can you tell me about this dish?","Bạn kể cho tôi về món này được không?"]],
+ dlg:[
+ ["What's in this dish?","Món này có gì vậy? (phở bò)","It's beef pho. **It's made with** beef, beef meatballs and fresh rice noodles.","Đây là phở bò. Được làm từ thịt bò, bò viên và bánh phở tươi.","beef · meatballs · noodles","It's ... It's made with ..."],
+ ["Does it come with herbs?","Món này có kèm rau thơm không?","Yes, it does. **It comes with** spring onions, bean sprouts, basil and cilantro.","Dạ có. Món này kèm hành lá, giá, húng quế và ngò.","spring onions · bean sprouts · basil · cilantro","Yes, it does. It comes with ..."],
+ ["Nice. Can you tell me about this dish? (bossam)","Hay quá. Bạn kể cho tôi về món này được không? (bossam)","It's bossam. **It's made with** pork belly, onion, ginger and spring onion.","Đây là bossam. Được làm từ thịt ba chỉ, hành tây, gừng và hành lá.","pork belly · onion · ginger","It's bossam. It's made with ..."],
+ ["Is it served with anything?","Món này có dùng kèm gì không?","Yes. **It is served with** kimchi.","Dạ có. Món này dùng kèm kim chi.","kimchi","It is served with ..."],
+ ["And what is this cake made with? (mousse cake)","Còn bánh này được làm từ gì? (bánh mousse)","It's a mousse cake. **It contains** eggs, fresh cream, rum, cocoa powder and fresh milk.","Đây là bánh mousse. Có trứng, kem tươi, rượu rum, bột cacao và sữa tươi.","eggs · cream · rum · cocoa","It's a mousse cake. It contains ..."],
+ ["Does it contain alcohol?","Bánh có rượu không?","Yes, a little. **It contains** rum.","Dạ có một chút. Bánh có rượu rum.","yes · rum","Yes, a little. It contains ..."],
+ ["Thank you for the information.","Cảm ơn bạn đã cho biết.","You're welcome. Enjoy your meal!","Không có gì ạ. Chúc quý khách ngon miệng!","welcome · enjoy","You're welcome. Enjoy ..."]],
+ dr:[
+ ["What's in this dish? It looks like a spring roll.","Món này có gì vậy? Trông giống gỏi cuốn.","It's a fresh spring roll with shrimp. **It's made with** shrimp, rice paper, fresh rice vermicelli, cucumber, lettuce and herbs.","Đây là gỏi cuốn tôm. Được làm từ tôm, bánh tráng, bún tươi, dưa leo, xà lách và rau thơm.","shrimp · rice paper · vermicelli · cucumber · lettuce · herbs","It's ... It's made with ..."],
+ ["What is this made with? It's a noodle soup.","Món này được làm từ gì? Là món phở.","It's beef pho. **It's made with** beef, beef meatballs and fresh rice noodles. **It comes with** spring onions, bean sprouts, basil and cilantro.","Đây là phở bò. Làm từ thịt bò, bò viên và bánh phở tươi. Kèm hành lá, giá, húng quế và ngò.","beef · meatballs · noodles · basil · cilantro","It's made with ... It comes with ..."],
+ ["Can you tell me about this dish? What is bossam?","Bạn kể cho tôi về món này được không? Bossam là gì?","It's bossam. **It's made with** pork belly, onion, ginger and spring onion. **It is served with** kimchi.","Đây là bossam. Làm từ thịt ba chỉ, hành tây, gừng và hành lá. Dùng kèm kim chi.","pork belly · onion · ginger · kimchi","It's made with ... It is served with ..."],
+ ["What's in this apple tart?","Bánh tart táo này có gì?","It's a cinnamon apple tart. **It's made with** butter, eggs, green apple, raisins and cinnamon powder.","Đây là bánh tart táo quế. Làm từ bơ, trứng, táo xanh, nho khô và bột quế.","butter · eggs · green apple · raisins · cinnamon","It's made with ..."],
+ ["What is this cake made with?","Bánh này được làm từ gì?","It's a mousse cake. **It contains** eggs, fresh cream, rum, cocoa powder and fresh milk.","Đây là bánh mousse. Có trứng, kem tươi, rượu rum, bột cacao và sữa tươi.","eggs · cream · rum · cocoa · milk","It contains ..."],
+ ["What does the beef steak come with?","Món bò bít tết đi kèm gì?","It's a grilled beef steak. It's made with a ribeye steak and spices. **It is served with** mashed potato and rosemary sauce.","Đây là bò bít tết nướng. Làm từ thịt ribeye và gia vị. Dùng kèm khoai tây nghiền và sốt hương thảo.","ribeye · spices · mashed potato · rosemary sauce","It is served with ..."],
+ ["Can you tell me about the grilled shrimp?","Bạn kể cho tôi về món tôm nướng được không?","It's grilled jumbo shrimp. **It's made with** shrimp, butter, garlic, basil sauce and spices. **It comes with** bread.","Đây là tôm sú nướng. Làm từ tôm, bơ, tỏi, sốt húng quế và gia vị. Kèm bánh mì.","shrimp · butter · garlic · basil sauce · bread","It's made with ... It comes with ..."],
+ ["Does it contain garlic? (grilled jumbo shrimp)","Món này có tỏi không? (tôm sú nướng)","Yes, it does. **It contains** garlic and butter.","Dạ có. Món này có tỏi và bơ.","yes · garlic · butter","Yes, it does. It contains ..."],
+ ["Does it come with bread? (grilled jumbo shrimp)","Món này có kèm bánh mì không?","Yes, it does. **It comes with** bread.","Dạ có. Món này kèm bánh mì.","yes · bread","Yes, it does. It comes with ..."]],
+ tk:[]},
+
+{id:4,em:"🍽️",t:"Helping Customers at the Buffet Area",vi:"Hỗ trợ khách tại khu buffet",d:"A customer needs help when serving food.",
+ ph:[["**You can serve yourself.**","Quý khách có thể tự phục vụ."],["Please **use these tongs**.","Xin hãy dùng cái kẹp này."],["**The plates are over there.**","Đĩa ở đằng kia ạ."],["**Let me help you.**","Để tôi giúp quý khách."],["**You can find the drinks over there.**","Quý khách có thể tìm thấy đồ uống ở đằng kia."]],
+ q:[["Where can I get a clean plate?","Tôi lấy đĩa sạch ở đâu?"],["Where are the drinks?","Đồ uống ở đâu?"],["How can I get some more rice?","Làm sao tôi lấy thêm cơm?"],["Can you help me with this?","Bạn giúp tôi việc này được không?"]],
+ dlg:[
+ ["Excuse me. Where can I get a clean plate?","Xin lỗi. Tôi lấy đĩa sạch ở đâu?","**The plates are over there.** You can serve yourself.","Đĩa ở đằng kia ạ. Quý khách tự phục vụ nhé.","plates · over there","The plates are over there."],
+ ["Thank you. Where are the drinks?","Cảm ơn. Đồ uống ở đâu?","**You can find the drinks over there.**","Quý khách có thể tìm đồ uống ở đằng kia.","drinks · over there","You can find the drinks over there."],
+ ["How can I get some more rice?","Làm sao tôi lấy thêm cơm?","**Let me help you.** Please use this spoon.","Để tôi giúp quý khách. Xin dùng cái muỗng này.","help · spoon","Let me help you. Please use ..."],
+ ["How do I pick up the noodles?","Tôi gắp mì thế nào?","Please **use these tongs.**","Xin hãy dùng cái kẹp này.","use · tongs","Please use these tongs."],
+ ["Can you help me with this?","Bạn giúp tôi việc này được không?","Sure. **Let me help you.**","Dạ được. Để tôi giúp quý khách.","sure · help","Sure. Let me help you."],
+ ["Thank you so much!","Cảm ơn rất nhiều!","You're welcome. Enjoy your meal!","Không có gì ạ. Chúc quý khách ngon miệng!","welcome · enjoy","You're welcome. Enjoy ..."]],
+ dr:[
+ ["Where can I get a clean plate?","Tôi lấy đĩa sạch ở đâu?","**The plates are over there.**","Đĩa ở đằng kia ạ.","plates · over there","The plates are ..."],
+ ["Where are the drinks?","Đồ uống ở đâu?","**You can find the drinks over there.**","Quý khách có thể tìm đồ uống ở đằng kia.","drinks · over there","You can find ... over there."],
+ ["How can I get some more rice?","Làm sao tôi lấy thêm cơm?","**You can serve yourself.** Please use this spoon.","Quý khách tự phục vụ. Xin dùng muỗng này.","serve yourself · spoon","You can serve yourself."],
+ ["Can you help me with this?","Bạn giúp tôi việc này được không?","Sure. **Let me help you.**","Dạ được. Để tôi giúp quý khách.","sure · help","Sure. Let me help you."],
+ ["How do I pick up the noodles?","Tôi gắp mì thế nào?","Please **use these tongs.**","Xin hãy dùng cái kẹp này.","use · tongs","Please use these tongs."]],
+ tk:[["A customer can't find a clean plate or the drinks. Help them.","Khách không tìm thấy đĩa sạch hoặc đồ uống. Hãy giúp họ.","The plates are over there. You can find the drinks over there. Let me help you.","Đĩa ở đằng kia. Đồ uống cũng ở đằng kia. Để tôi giúp quý khách.","plates · drinks · over there"],
+     ["A customer can't pick up the noodles. Help them.","Khách không gắp được mì. Hãy giúp họ.","Let me help you. Please use these tongs.","Để tôi giúp quý khách. Xin dùng cái kẹp này.","help · tongs"]]},
+
+{id:5,em:"🚫",t:"Handling Unavailable Food",vi:"Xử lý món ăn đã hết",d:"A customer wants a dish but the tray is empty.",
+ ph:[["**We've run out of** grilled shrimp.","Chúng tôi đã hết tôm nướng."],["**This dish is currently unavailable.**","Hiện món này chưa có."],["**We're preparing more food.**","Chúng tôi đang chuẩn bị thêm."],["**It will be ready in** ten minutes.","Sẽ sẵn sàng trong mười phút."],["**Would you like to try** something else?","Quý khách có muốn thử món khác không?"],["**I recommend** the beef steak.","Tôi gợi ý món bò bít tết."]],
+ q:[["Do you have any grilled shrimp?","Bạn còn tôm nướng không?"],["Why is the tray empty?","Sao khay trống vậy?"],["How long will it take?","Mất bao lâu?"],["Can you recommend something else?","Bạn gợi ý món khác được không?"]],
+ dlg:[
+ ["Excuse me. Do you have any grilled shrimp?","Xin lỗi. Bạn còn tôm nướng không?","I'm sorry, but **we've run out of** grilled shrimp. **We're preparing more** now.","Xin lỗi, chúng tôi đã hết tôm nướng. Chúng tôi đang chuẩn bị thêm.","sorry · run out · preparing","We've run out of ... We're preparing more."],
+ ["Why is the tray empty?","Sao khay trống vậy?","**This dish is currently unavailable.** We're preparing more food.","Hiện món này chưa có. Chúng tôi đang chuẩn bị thêm.","currently unavailable","This dish is currently unavailable."],
+ ["How long will it take?","Mất bao lâu?","**It will be ready in** ten minutes.","Sẽ sẵn sàng trong mười phút.","ready · ten minutes","It will be ready in ... minutes."],
+ ["Hmm. Can you recommend something else?","Hmm. Bạn gợi ý món khác được không?","Of course. **I recommend** the grilled beef steak. **Would you like to try** it?","Dĩ nhiên ạ. Tôi gợi ý bò bít tết nướng. Quý khách muốn thử không?","recommend · would you like to try","I recommend ... Would you like to try ...?"],
+ ["Yes, please. Is it good?","Vâng. Món đó ngon không?","Yes, it is very popular.","Dạ có, món này rất được ưa chuộng.","very popular","Yes, it is very popular."],
+ ["Great. I'll try it. Thank you.","Tuyệt. Tôi sẽ thử. Cảm ơn.","My pleasure. I'll tell you when the shrimp is ready.","Rất hân hạnh. Tôi sẽ báo khi tôm nướng sẵn sàng.","pleasure · ready","My pleasure. I'll tell you ..."]],
+ dr:[
+ ["Excuse me. Do you have any grilled shrimp?","Xin lỗi. Bạn còn tôm nướng không?","I'm sorry, but **we've run out of** grilled shrimp. **We're preparing more** now.","Xin lỗi, chúng tôi đã hết tôm nướng. Đang chuẩn bị thêm.","sorry · run out of · preparing more","We've run out of ... We're preparing more."],
+ ["Why is the tray empty?","Sao khay trống vậy?","**This dish is currently unavailable.**","Hiện món này chưa có ạ.","currently unavailable","This dish is currently unavailable."],
+ ["How long will it take?","Mất bao lâu?","**It will be ready in** ten minutes.","Sẽ sẵn sàng trong mười phút.","ready · ten minutes","It will be ready in ..."],
+ ["Can you recommend something else?","Bạn gợi ý món khác được không?","**I recommend** the grilled beef steak. **Would you like to try** it?","Tôi gợi ý bò bít tết nướng. Quý khách muốn thử không?","recommend · try","I recommend ... Would you like to try ...?"],
+ ["Is the beef pho available?","Phở bò còn không?","I'm sorry, **we've run out of** beef pho. **Would you like to try** something else?","Xin lỗi, đã hết phở bò. Quý khách muốn thử món khác không?","sorry · run out · something else","We've run out of ... Would you like to try ...?"]],
+ tk:[["A customer wants grilled shrimp, but the tray is empty. Explain the situation and recommend another dish.","Khách muốn tôm nướng nhưng khay đã hết. Hãy giải thích và gợi ý món khác.","I'm sorry, but we've run out of grilled shrimp. We're preparing more. It will be ready in ten minutes. I recommend the grilled beef steak. Would you like to try it?","Xin lỗi, đã hết tôm nướng. Đang chuẩn bị thêm, sẵn sàng sau mười phút. Tôi gợi ý bò bít tết nướng. Quý khách muốn thử không?","run out of · preparing · recommend"],
+     ["A customer asks for beef pho, but it is unavailable. Offer another dish.","Khách hỏi phở bò nhưng đã hết. Hãy đề nghị món khác.","I'm sorry, this dish is currently unavailable. Would you like to try the bossam?","Xin lỗi, món này hiện chưa có. Quý khách muốn thử bossam không?","unavailable · would you like to try"]]},
+
+{id:6,em:"⭐",t:"Recommending Food",vi:"Gợi ý món ăn",d:"A customer does not know what to choose.",
+ ph:[["**I recommend** the grilled beef steak.","Tôi gợi ý món bò bít tết nướng."],["Our grilled shrimp **is very popular.**","Món tôm nướng của chúng tôi rất được ưa chuộng."],["**You might like** the spring rolls.","Có thể quý khách sẽ thích gỏi cuốn."],["**If you don't like spicy food, you can try** the beef pho.","Nếu quý khách không thích cay, có thể thử phở bò."],["**Would you like to try** the mousse cake?","Quý khách có muốn thử bánh mousse không?"]],
+ q:[["What do you recommend?","Bạn gợi ý món gì?"],["What's popular here?","Ở đây món nào được ưa chuộng?"],["I don't like spicy food. What should I try?","Tôi không thích cay. Tôi nên thử món gì?"],["Do you have any vegetarian options?","Có món chay không?"]],
+ dlg:[
+ ["What do you recommend?","Bạn gợi ý món gì?","**I recommend** the grilled beef steak. It's very good.","Tôi gợi ý bò bít tết nướng. Rất ngon ạ.","recommend · beef steak","I recommend ..."],
+ ["What's popular here?","Ở đây món nào được ưa chuộng?","Our grilled jumbo shrimp **is very popular.**","Món tôm sú nướng của chúng tôi rất được ưa chuộng.","our · very popular","Our ... is very popular."],
+ ["I don't like spicy food. What should I try?","Tôi không thích cay. Tôi nên thử món gì?","**If you don't like spicy food, you can try** the beef pho. It isn't spicy.","Nếu không thích cay, quý khách có thể thử phở bò. Món này không cay.","don't like spicy · try · not spicy","If you don't like spicy food, you can try ..."],
+ ["Do you have any vegetarian options?","Có món chay không?","Yes, we do. **You might like** the vegetable salad and the fresh fruit.","Dạ có. Có thể quý khách sẽ thích salad rau và trái cây tươi.","yes · might like · salad","Yes, we do. You might like ..."],
+ ["And what about dessert?","Còn món tráng miệng thì sao?","Our mousse cake **is very popular.** **Would you like to try** it?","Bánh mousse của chúng tôi rất được ưa chuộng. Quý khách muốn thử không?","mousse cake · would you like to try","Our ... is very popular. Would you like to try ...?"],
+ ["Yes, I'd love to. Thank you!","Vâng, tôi rất muốn. Cảm ơn!","You're welcome. Enjoy!","Không có gì ạ. Chúc ngon miệng!","welcome · enjoy","You're welcome. Enjoy!"]],
+ dr:[
+ ["What do you recommend?","Bạn gợi ý món gì?","**I recommend** the grilled beef steak.","Tôi gợi ý bò bít tết nướng.","recommend · beef steak","I recommend ..."],
+ ["What's popular here?","Ở đây món nào được ưa chuộng?","Our grilled jumbo shrimp **is very popular.**","Món tôm sú nướng của chúng tôi rất được ưa chuộng.","our · very popular","Our ... is very popular."],
+ ["I don't like spicy food. What should I try?","Tôi không thích cay. Tôi nên thử món gì?","**If you don't like spicy food, you can try** the beef pho.","Nếu không thích cay, quý khách có thể thử phở bò.","don't like spicy · try","If you don't like spicy food, you can try ..."],
+ ["Do you have any vegetarian options?","Có món chay không?","Yes, we do. **You might like** the vegetable salad.","Dạ có. Có thể quý khách sẽ thích salad rau.","yes · might like","Yes, we do. You might like ..."],
+ ["Do you have any dessert?","Có món tráng miệng không?","Yes. **Would you like to try** the mousse cake or the apple tart?","Dạ có. Quý khách muốn thử bánh mousse hay bánh tart táo?","dessert · would you like to try","Would you like to try ... or ...?"]],
+ tk:[["A customer doesn't like spicy food. Recommend a dish.","Khách không thích cay. Hãy gợi ý một món.","If you don't like spicy food, you can try the beef pho. It isn't spicy. Would you like to try it?","Nếu không thích cay, quý khách có thể thử phở bò. Món này không cay. Quý khách muốn thử không?","don't like spicy · you can try"],
+     ["A customer asks for a vegetarian dish. Answer and recommend.","Khách hỏi món chay. Hãy trả lời và gợi ý.","Yes, we do. You might like the vegetable salad. Would you like to try it?","Dạ có. Quý khách có thể thích salad rau. Quý khách muốn thử không?","yes · might like"]]},
+
+{id:7,em:"🥜",t:"Food Allergies",vi:"Dị ứng thực phẩm",d:"A customer has an allergy and asks about ingredients. Always check with the kitchen!",
+ ph:[["**Are you allergic to** any food?","Quý khách có dị ứng món nào không?"],["**Let me check the ingredients.**","Để tôi kiểm tra thành phần."],["**I'll check with the kitchen.**","Tôi sẽ hỏi lại nhà bếp."],["**Thank you for letting me know.**","Cảm ơn quý khách đã cho tôi biết."],["I'm sorry, but **we can't guarantee that** this dish **is free from** nuts.","Xin lỗi, chúng tôi không thể đảm bảo món này không có hạt."]],
+ q:[["Does this salad contain peanuts?","Salad này có đậu phộng không?"],["I'm allergic to seafood.","Tôi bị dị ứng hải sản."],["Can you recommend a dish without nuts?","Bạn gợi ý món không có hạt được không?"],["Is this dish safe for me?","Món này an toàn cho tôi không?"]],
+ dlg:[
+ ["Excuse me. I have a food allergy.","Xin lỗi. Tôi bị dị ứng thực phẩm.","**Thank you for letting me know.** **Are you allergic to** any food?","Cảm ơn quý khách đã cho biết. Quý khách dị ứng món nào ạ?","thank you · allergic","Thank you for letting me know. Are you allergic to ...?"],
+ ["I'm allergic to seafood.","Tôi bị dị ứng hải sản.","I'm sorry to hear that. **Let me check the ingredients.**","Tôi rất tiếc. Để tôi kiểm tra thành phần.","sorry · check · ingredients","I'm sorry to hear that. Let me check ..."],
+ ["Does this salad contain peanuts?","Salad này có đậu phộng không?","**I'll check with the kitchen.** One moment, please.","Tôi sẽ hỏi nhà bếp. Xin chờ một chút.","check · kitchen · one moment","I'll check with the kitchen."],
+ ["Okay. I'll wait.","Được. Tôi sẽ đợi.","Thank you for waiting. The kitchen says the salad contains peanuts. Please don't eat it.","Cảm ơn đã chờ. Bếp nói salad có đậu phộng. Xin đừng ăn món này.","waiting · contains peanuts","The salad contains ... Please don't eat it."],
+ ["Can you recommend a dish without nuts?","Bạn gợi ý món không có hạt được không?","**I'll check with the kitchen.** The beef pho has no nuts in the recipe, but I'm sorry, **we can't guarantee that** it **is free from** nuts.","Tôi sẽ hỏi bếp. Phở bò không có hạt trong công thức, nhưng xin lỗi, chúng tôi không thể đảm bảo hoàn toàn không có hạt.","check · no nuts · can't guarantee","I'll check... I'm sorry, but we can't guarantee that ... is free from ..."],
+ ["Is this dish safe for me?","Món này an toàn cho tôi không?","I'm sorry, I'm not sure. **I'll check with the kitchen** first.","Xin lỗi, tôi chưa chắc. Tôi sẽ hỏi bếp trước.","not sure · check · kitchen","I'm not sure. I'll check with the kitchen first."],
+ ["Thank you for your help.","Cảm ơn bạn đã giúp.","You're welcome. Please tell me if you need anything.","Không có gì. Cần gì xin cứ báo tôi.","welcome · tell me","You're welcome. Please tell me ..."]],
+ dr:[
+ ["Hi, I have a food allergy.","Chào, tôi bị dị ứng thực phẩm.","**Thank you for letting me know.** **Are you allergic to** any food?","Cảm ơn quý khách đã cho biết. Quý khách dị ứng món nào?","thank you · allergic","Thank you for letting me know. Are you allergic to ...?"],
+ ["I'm allergic to seafood.","Tôi bị dị ứng hải sản.","**Thank you for letting me know.** **Let me check the ingredients.**","Cảm ơn quý khách. Để tôi kiểm tra thành phần.","thank you · check ingredients","Thank you for letting me know. Let me check ..."],
+ ["Does this salad contain peanuts?","Salad này có đậu phộng không?","**I'll check with the kitchen.** One moment, please.","Tôi sẽ hỏi nhà bếp. Xin chờ một chút.","check · kitchen","I'll check with the kitchen."],
+ ["Can you recommend a dish without nuts?","Bạn gợi ý món không có hạt được không?","**I'll check with the kitchen.** I'm sorry, but **we can't guarantee that** any dish **is free from** nuts.","Tôi sẽ hỏi bếp. Xin lỗi, chúng tôi không thể đảm bảo món nào hoàn toàn không có hạt.","check · can't guarantee · free from","We can't guarantee that ... is free from ..."],
+ ["Is this dish safe for me?","Món này an toàn cho tôi không?","I'm sorry, I'm not sure. **I'll check with the kitchen** first.","Xin lỗi, tôi chưa chắc. Tôi sẽ hỏi bếp trước.","not sure · check kitchen","I'm not sure. I'll check with the kitchen first."]],
+ tk:[["A customer is allergic to peanuts and asks if the dessert is safe. Do NOT say yes before checking.","Khách dị ứng đậu phộng và hỏi món tráng miệng có an toàn không. KHÔNG được nói an toàn trước khi kiểm tra.","Thank you for letting me know. I'll check with the kitchen. I'm sorry, but we can't guarantee that this dish is free from peanuts.","Cảm ơn quý khách. Tôi sẽ hỏi bếp. Xin lỗi, chúng tôi không thể đảm bảo món này không có đậu phộng.","thank you · check · can't guarantee"],
+     ["A customer who is allergic to seafood asks about the grilled jumbo shrimp.","Khách dị ứng hải sản hỏi về tôm sú nướng.","I'm sorry. The grilled jumbo shrimp is seafood. Let me check the ingredients of another dish with the kitchen.","Xin lỗi. Tôm sú nướng là hải sản. Để tôi hỏi bếp về món khác.","sorry · seafood · check"]]},
+
+{id:8,em:"😟",t:"Handling Food Complaints",vi:"Xử lý phàn nàn về thức ăn",d:"A customer is not happy with the food.",
+ ph:[["**I'm sorry about that.**","Tôi xin lỗi về điều đó."],["**Let me check that for you.**","Để tôi kiểm tra giúp quý khách."],["**Would you like me to replace it?**","Quý khách có muốn tôi đổi món khác không?"],["**I'll ask the kitchen to prepare a new one.**","Tôi sẽ nhờ bếp làm món mới."],["**Thank you for letting us know.**","Cảm ơn quý khách đã cho chúng tôi biết."]],
+ q:[["My chicken is cold.","Gà của tôi nguội rồi."],["This food doesn't taste fresh.","Món này không tươi."],["My soup is too salty.","Súp của tôi mặn quá."],["Can I get a new one?","Cho tôi món mới được không?"]],
+ dlg:[
+ ["Excuse me. My chicken is cold.","Xin lỗi. Gà của tôi nguội rồi.","**I'm sorry about that.** **Let me check that for you.**","Tôi xin lỗi. Để tôi kiểm tra giúp quý khách.","sorry · check","I'm sorry about that. Let me check ..."],
+ ["It's really cold.","Nó nguội thật đấy.","**Would you like me to replace it?**","Quý khách có muốn tôi đổi món khác không?","would you like · replace","Would you like me to replace it?"],
+ ["Yes, please. Can I get a new one?","Vâng. Cho tôi món mới được không?","Of course. **I'll ask the kitchen to prepare a new one.**","Dĩ nhiên. Tôi sẽ nhờ bếp làm món mới.","kitchen · new one","I'll ask the kitchen to prepare a new one."],
+ ["Also, my soup is too salty.","Với lại, súp của tôi mặn quá.","**I'm sorry about that.** Would you like to try a different soup?","Tôi xin lỗi. Quý khách muốn thử súp khác không?","sorry · different","I'm sorry about that. Would you like to try ...?"],
+ ["And this food doesn't taste fresh.","Và món này không tươi.","**Thank you for letting us know.** I'll tell the manager.","Cảm ơn quý khách đã cho biết. Tôi sẽ báo quản lý.","thank you · manager","Thank you for letting us know."],
+ ["Thank you.","Cảm ơn.","You're welcome. Your new chicken will be ready soon.","Không có gì. Món gà mới sẽ sẵn sàng sớm ạ.","welcome · ready soon","You're welcome. Your ... will be ready soon."]],
+ dr:[
+ ["My chicken is cold.","Gà của tôi nguội rồi.","**I'm sorry about that.** **Let me check that for you.**","Tôi xin lỗi. Để tôi kiểm tra giúp quý khách.","sorry · check","I'm sorry about that. Let me check ..."],
+ ["This food doesn't taste fresh.","Món này không tươi.","**I'm sorry about that.** **Thank you for letting us know.**","Tôi xin lỗi. Cảm ơn quý khách đã cho biết.","sorry · thank you","I'm sorry about that. Thank you for ..."],
+ ["My soup is too salty.","Súp của tôi mặn quá.","**I'm sorry about that.** **Would you like me to replace it?**","Tôi xin lỗi. Quý khách muốn tôi đổi món khác không?","sorry · replace","Would you like me to replace it?"],
+ ["Can I get a new one?","Cho tôi món mới được không?","Of course. **I'll ask the kitchen to prepare a new one.**","Dĩ nhiên. Tôi sẽ nhờ bếp làm món mới.","of course · kitchen · new one","I'll ask the kitchen to ..."]],
+ tk:[["A customer says the chicken is cold. Apologize and solve the problem.","Khách nói gà nguội. Hãy xin lỗi và giải quyết.","I'm sorry about that. Let me check that for you. Would you like me to replace it? I'll ask the kitchen to prepare a new one.","Tôi xin lỗi. Để tôi kiểm tra. Quý khách muốn đổi món không? Tôi sẽ nhờ bếp làm món mới.","sorry · replace · kitchen"],
+     ["A customer says the soup is too salty.","Khách nói súp mặn quá.","I'm sorry about that. Would you like to try a different soup? Thank you for letting us know.","Tôi xin lỗi. Quý khách muốn thử súp khác không? Cảm ơn quý khách đã cho biết.","sorry · different · thank you"]]},
+
+{id:9,em:"💧",t:"Handling Accidents",vi:"Xử lý sự cố",d:"A customer spills water or breaks a glass.",
+ ph:[["**Are you okay?**","Quý khách có sao không?"],["**Did you hurt yourself?**","Quý khách có bị thương không?"],["**Let me help you.**","Để tôi giúp quý khách."],["**Let me get some paper towels.**","Để tôi lấy khăn giấy."],["**I'll clean this up for you.**","Tôi sẽ dọn giúp quý khách."],["**Please watch your step. The floor is wet.**","Xin cẩn thận. Sàn đang ướt."]],
+ q:[["I'm so sorry. I spilled my water.","Tôi xin lỗi. Tôi làm đổ nước."],["I dropped my glass.","Tôi làm rơi ly."],["Oh no! There's water on the floor.","Ôi không! Có nước trên sàn."]],
+ dlg:[
+ ["Oh no! I spilled my water.","Ôi không! Tôi làm đổ nước rồi.","**Are you okay?** **Did you hurt yourself?**","Quý khách có sao không? Có bị thương không?","okay · hurt","Are you okay? Did you hurt yourself?"],
+ ["I'm okay. I'm so sorry.","Tôi không sao. Tôi xin lỗi.","Don't worry. **Let me get some paper towels.**","Đừng lo. Để tôi lấy khăn giấy.","don't worry · paper towels","Don't worry. Let me get ..."],
+ ["Oh no! There's water on the floor.","Ôi không! Có nước trên sàn.","**Please watch your step. The floor is wet.**","Xin cẩn thận. Sàn đang ướt.","watch your step · wet","Please watch your step. The floor is wet."],
+ ["Can I help you clean it?","Tôi giúp dọn được không?","No, please. **I'll clean this up for you.**","Không cần đâu ạ. Tôi sẽ dọn giúp quý khách.","no · clean up","I'll clean this up for you."],
+ ["I dropped my glass too.","Tôi còn làm rơi ly nữa.","**Are you okay?** Please don't touch it. **Let me help you.**","Quý khách có sao không? Xin đừng chạm vào. Để tôi giúp.","okay · don't touch · help","Are you okay? Let me help you."],
+ ["Thank you so much.","Cảm ơn rất nhiều.","You're welcome. I'll bring you a new glass.","Không có gì. Tôi sẽ mang ly mới cho quý khách.","welcome · new glass","You're welcome. I'll bring you ..."]],
+ dr:[
+ ["I'm so sorry. I spilled my water.","Tôi xin lỗi. Tôi làm đổ nước.","**Are you okay?** **Let me get some paper towels.**","Quý khách có sao không? Để tôi lấy khăn giấy.","okay · paper towels","Are you okay? Let me get ..."],
+ ["I dropped my glass.","Tôi làm rơi ly.","**Are you okay?** **Did you hurt yourself?** Please don't touch it.","Quý khách có sao không? Có bị thương không? Xin đừng chạm vào.","okay · hurt yourself","Are you okay? Did you hurt yourself?"],
+ ["Oh no! There's water on the floor.","Ôi không! Có nước trên sàn.","**Please watch your step. The floor is wet.** **I'll clean this up for you.**","Xin cẩn thận, sàn ướt. Tôi sẽ dọn giúp quý khách.","watch your step · clean up","Please watch your step. I'll clean this up for you."],
+ ["Sorry about the mess.","Xin lỗi vì làm bừa bộn.","That's okay. **Let me help you.**","Không sao ạ. Để tôi giúp quý khách.","okay · help","That's okay. Let me help you."]],
+ tk:[["A customer spilled water on the table. Help them.","Khách làm đổ nước trên bàn. Hãy giúp họ.","Are you okay? Don't worry. Let me get some paper towels. I'll clean this up for you.","Quý khách có sao không? Đừng lo. Để tôi lấy khăn giấy. Tôi sẽ dọn giúp quý khách.","okay · paper towels · clean up"],
+     ["A customer dropped a glass and the floor is wet. Warn other people.","Khách làm vỡ ly và sàn ướt. Hãy nhắc mọi người.","Please watch your step. The floor is wet. I'll clean this up for you.","Xin cẩn thận. Sàn đang ướt. Tôi sẽ dọn giúp quý khách.","watch your step · wet"]]},
+
+{id:10,em:"🧼",t:"Clearing the Table",vi:"Dọn bàn",d:"The staff wants to take the used plates.",
+ ph:[["**Are you still using** this plate?","Quý khách còn dùng đĩa này không?"],["**May I take** this plate?","Tôi lấy đĩa này được không?"],["**May I clear the table?**","Tôi dọn bàn được không?"],["**I'll bring you a clean plate.**","Tôi sẽ mang đĩa sạch cho quý khách."]],
+ q:[["I'm finished with this plate.","Tôi ăn xong đĩa này rồi."],["Can I have a clean plate?","Cho tôi đĩa sạch được không?"],["We're still eating.","Chúng tôi vẫn đang ăn."]],
+ dlg:[
+ ["Excuse me, waiter.","Xin lỗi, phục vụ ơi.","Yes? **Are you still using** this plate?","Dạ? Quý khách còn dùng đĩa này không?","yes · still using","Are you still using this plate?"],
+ ["I'm finished with this plate.","Tôi ăn xong đĩa này rồi.","**May I take** this plate?","Tôi lấy đĩa này được không?","may I · take","May I take this plate?"],
+ ["Yes, please. Can I have a clean plate?","Vâng. Cho tôi đĩa sạch được không?","Of course. **I'll bring you a clean plate.**","Dĩ nhiên. Tôi sẽ mang đĩa sạch cho quý khách.","of course · bring · clean plate","I'll bring you a clean plate."],
+ ["Thank you. We're still eating this one.","Cảm ơn. Chúng tôi vẫn đang ăn đĩa này.","Oh, I'm sorry. I'll leave it here.","Ồ, xin lỗi. Tôi sẽ để lại đây.","sorry · leave","Oh, I'm sorry. I'll leave it ..."],
+ ["That's okay. We're all finished now.","Không sao. Giờ chúng tôi xong hết rồi.","**May I clear the table?**","Tôi dọn bàn được không?","may I · clear","May I clear the table?"],
+ ["Yes, please. Thank you!","Vâng. Cảm ơn!","You're welcome. Have a nice day!","Không có gì ạ. Chúc quý khách một ngày tốt lành!","welcome · nice day","You're welcome. Have a nice day!"]],
+ dr:[
+ ["I'm finished with this plate.","Tôi ăn xong đĩa này rồi.","**May I take** this plate?","Tôi lấy đĩa này được không?","may I take","May I take this plate?"],
+ ["Can I have a clean plate?","Cho tôi đĩa sạch được không?","Of course. **I'll bring you a clean plate.**","Dĩ nhiên. Tôi sẽ mang đĩa sạch cho quý khách.","of course · bring · clean plate","I'll bring you a clean plate."],
+ ["We're still eating.","Chúng tôi vẫn đang ăn.","Oh, I'm sorry. I'll come back later.","Ồ, xin lỗi. Tôi sẽ quay lại sau.","sorry · come back later","Oh, I'm sorry. I'll come back ..."],
+ ["Excuse me, can you take these plates?","Xin lỗi, bạn lấy mấy đĩa này giúp tôi được không?","Sure. **May I clear the table?**","Dạ được. Tôi dọn bàn được không?","sure · clear the table","Sure. May I clear the table?"]],
+ tk:[["A customer has finished eating. Ask to take the plate and offer a clean one.","Khách ăn xong. Hãy hỏi lấy đĩa và đề nghị đĩa sạch.","Are you still using this plate? May I take this plate? I'll bring you a clean plate.","Quý khách còn dùng đĩa này không? Tôi lấy đĩa được không? Tôi sẽ mang đĩa sạch.","still using · may I take · clean plate"],
+     ["You ask to clear the table, but the customers say: We're still eating. Reply politely.","Bạn hỏi dọn bàn nhưng khách nói: We're still eating. Hãy đáp lịch sự.","Oh, I'm sorry. I'll come back later.","Ồ, xin lỗi. Tôi sẽ quay lại sau.","sorry · come back later"]]}
+];
+
+const DISHES=[
+ ["🌯","Fresh Spring Roll with Shrimp","Gỏi cuốn tôm",["shrimp","rice paper","fresh rice vermicelli","cucumber","lettuce","herbs"],"It's a fresh spring roll with shrimp. It's made with shrimp, rice paper, fresh rice vermicelli, cucumber, lettuce and herbs.","Đây là gỏi cuốn tôm. Làm từ tôm, bánh tráng, bún tươi, dưa leo, xà lách và rau thơm."],
+ ["🍜","Beef Pho","Phở bò",["beef","beef meatballs","fresh rice noodles","spring onions","bean sprouts","basil","cilantro"],"It's beef pho. It's made with beef, beef meatballs and fresh rice noodles. It comes with spring onions, bean sprouts, basil and cilantro.","Đây là phở bò. Làm từ thịt bò, bò viên, bánh phở tươi. Kèm hành lá, giá, húng quế, ngò."],
+ ["🥓","Bossam","Thịt ba chỉ luộc ăn kèm kim chi",["pork belly","onion","ginger","spring onion","kimchi"],"It's bossam. It's made with pork belly, onion, ginger and spring onion. It is served with kimchi.","Đây là bossam. Làm từ thịt ba chỉ, hành tây, gừng, hành lá. Dùng kèm kim chi."],
+ ["🥧","Cinnamon Apple Tart","Bánh tart táo quế",["butter","eggs","green apple","raisins","cinnamon powder"],"It's a cinnamon apple tart. It's made with butter, eggs, green apple, raisins and cinnamon powder.","Đây là bánh tart táo quế. Làm từ bơ, trứng, táo xanh, nho khô, bột quế."],
+ ["🍰","Mousse Cake","Bánh mousse",["eggs","fresh cream","rum","cocoa powder","fresh milk"],"It's a mousse cake. It contains eggs, fresh cream, rum, cocoa powder and fresh milk.","Đây là bánh mousse. Có trứng, kem tươi, rượu rum, bột cacao, sữa tươi."],
+ ["🥩","Grilled Beef Steak","Bò bít tết nướng",["ribeye steak","mashed potato","rosemary sauce","spices"],"It's a grilled beef steak. It's made with a ribeye steak and spices. It is served with mashed potato and rosemary sauce.","Đây là bò bít tết nướng. Làm từ thịt ribeye và gia vị. Dùng kèm khoai tây nghiền và sốt hương thảo."],
+ ["🍤","Grilled Jumbo Shrimp","Tôm sú nướng",["shrimp","butter","garlic","basil sauce","spices","bread"],"It's grilled jumbo shrimp. It's made with shrimp, butter, garlic, basil sauce and spices. It comes with bread.","Đây là tôm sú nướng. Làm từ tôm, bơ, tỏi, sốt húng quế, gia vị. Kèm bánh mì."]
+];
+// Dish tasks for Situation 3
+S[2].tk=DISHES.map(d=>["A customer asks: What's in this dish? It's "+d[1]+". Explain the ingredients.","Khách hỏi: Món này có gì? Đó là "+d[2]+". Hãy giải thích nguyên liệu.",d[4],d[5],d[3].slice(0,4).join(" · ")]);
+
+// Extra quick-response lines (from the worksheet)
+const QX=[
+ ["Do you have any clean plates?","Bạn có đĩa sạch không?","Yes. **The plates are over there.**","Có ạ. Đĩa ở đằng kia.","plates · over there","The plates are over there."],
+ ["Is this dish spicy?","Món này có cay không?","Yes, it is a little spicy. If you don't like spicy food, you can try the beef pho.","Dạ hơi cay một chút. Nếu không thích cay, quý khách có thể thử phở bò.","a little spicy · try","Yes / No, it isn't spicy."],
+ ["Where can I find the drinks?","Tôi tìm đồ uống ở đâu?","**You can find the drinks over there.**","Quý khách có thể tìm đồ uống ở đằng kia.","drinks · over there","You can find the drinks over there."],
+ ["Can I have some more rice?","Cho tôi thêm cơm được không?","Of course. **You can serve yourself.** **Let me help you.**","Dĩ nhiên. Quý khách tự phục vụ. Để tôi giúp.","of course · serve yourself","Of course. You can serve yourself."],
+ ["This chicken is cold.","Gà này nguội rồi.","**I'm sorry about that.** **I'll ask the kitchen to prepare a new one.**","Tôi xin lỗi. Tôi sẽ nhờ bếp làm món mới.","sorry · new one","I'm sorry about that. I'll ask ..."],
+ ["I'm allergic to peanuts.","Tôi bị dị ứng đậu phộng.","**Thank you for letting me know.** **I'll check with the kitchen.**","Cảm ơn quý khách. Tôi sẽ hỏi bếp.","thank you · check kitchen","Thank you for letting me know. I'll check ..."],
+ ["I spilled my water.","Tôi làm đổ nước.","**Are you okay?** **Let me get some paper towels.**","Quý khách có sao không? Để tôi lấy khăn giấy.","okay · paper towels","Are you okay? Let me get ..."]
+];
+
+/* ============ STATE ============ */
+const KEY="buffetSpeaking_v1";
+let P=Object.assign({vi:false,diff:"easy",accent:"US",rate:"0.9",auto:false,marks:{},idx:{}},JSON.parse(localStorage.getItem(KEY)||"{}"));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+let V={page:"home",sit:1,mode:"learn",i:0,hint:false,model:false,vi:{},staff:{},revealAll:false,dish:false,done:false,
+ q:{cur:null,hint:false,ans:false,left:0,dur:10,run:false,up:false,sit:0,last:-1},
+ r:{cur:null,hint:false,ans:false,last:-1}};
+const $=s=>document.querySelector(s),app=$("#app");
+const fmt=t=>t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const plain=t=>t.replace(/\*\*/g,"");
+const esc=t=>plain(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;");
+const T=n=>S.find(s=>s.id===n);
+const norm=a=>({c:a[0],cv:a[1],m:a[2],mv:a[3],k:a[4],h:a[5]});
+
+/* ============ SPEECH ============ */
+let voices=[];
+function loadVoices(){voices=(window.speechSynthesis?speechSynthesis.getVoices():[])}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function pickVoice(){
+ const want=P.accent==="UK"?"en-gb":"en-us";
+ const norm2=v=>v.lang.replace("_","-").toLowerCase();
+ let list=voices.filter(v=>norm2(v).startsWith(want));
+ if(!list.length)list=voices.filter(v=>norm2(v).startsWith("en"));
+ const pref=["Natural","Aria","Jenny","Google","Samantha","Serena","Daniel","Libby","Sonia"];
+ for(const p of pref){const f=list.find(v=>v.name.includes(p));if(f)return f}
+ return list[0]||null;
+}
+function speak(text,o={}){
+ if(!window.speechSynthesis){toast("This browser can't read aloud. Please use Google Chrome.");return false}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(plain(text).replace(/\.\.\./g," "));
+ u.lang=P.accent==="UK"?"en-GB":"en-US";
+ const v=pickVoice();if(v)u.voice=v;
+ u.rate=o.slow?0.6:parseFloat(P.rate);
+ u.pitch=o.role==="c"?0.85:1.1;
+ if(o.end)u.onend=o.end;
+ setTimeout(()=>speechSynthesis.speak(u),60);
+ return true;
+}
+function stopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel();playing=false}
+let playing=false;
+function playDialogue(items){
+ stopSpeak();playing=true;let n=0;
+ const next=()=>{
+  if(!playing||n>=items.length*2){playing=false;return}
+  const it=items[Math.floor(n/2)],cust=n%2===0;n++;
+  speak(cust?it.c:it.m,{role:cust?"c":"s",end:()=>setTimeout(next,350)});
+ };next();
+}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",2600)}
+
+/* ============ HELPERS ============ */
+const showVi=k=>P.vi||V.vi[k];
+function sb(text,role){return `<button class="ico" data-a="say" data-say="${esc(text)}" data-role="${role}" title="Listen">🔊</button><button class="ico" data-a="say" data-slow="1" data-say="${esc(text)}" data-role="${role}" title="Slow">🐢</button>`}
+function vb(k){return `<button class="ico vi" data-a="vi" data-k="${k}" title="Show/hide Vietnamese">🇻🇳</button>`}
+function viLine(vi,k){return showVi(k)?`<div class="vi-t">🇻🇳 ${vi}</div>`:""}
+function mark(id){return P.marks[id]}
+function markBtns(id){const m=mark(id);return `<button class="good ${m==="g"?"sel":""}" data-a="mark" data-id="${id}" data-v="g">✅ Spoke well</button><button class="again ${m==="a"?"sel":""}" data-a="mark" data-id="${id}" data-v="a">🔁 Practice again</button>`}
+function sitProgress(s){const n=s.dr.length;let g=0;s.dr.forEach((_,i)=>{if(P.marks[s.id+"-g"+i]==="g")g++});s.dlg.forEach((_,i)=>{if(P.marks[s.id+"-d"+i]==="g")g++});return [g,n+s.dlg.length]}
+
+/* ============ RENDER ============ */
+function render(){
+ $("#sVi").checked=P.vi;$("#sAcc").value=P.accent;$("#sRate").value=P.rate;$("#sDiff").value=P.diff;$("#sAuto").checked=P.auto;
+ if(V.page==="home")app.innerHTML=homeHTML();
+ else if(V.page==="sit")app.innerHTML=sitHTML();
+ else if(V.page==="quick")app.innerHTML=quickHTML();
+ else if(V.page==="random")app.innerHTML=randomHTML();
+ updateTimer();
+}
+function homeHTML(){
+ let h=`<div class="hero"><div><h1>English Communication at a Buffet Restaurant</h1><p>Interactive speaking practice • Level A0–A1 • Pick a situation and start!</p>
+ <div class="roles"><span class="chip">🧑‍🍳 Student = Restaurant Staff</span><span class="chip">🙋 Teacher = Customer</span></div></div><div class="scene">🍤🍜🍰🧑‍🍳🙋</div></div><div class="grid">`;
+ S.forEach(s=>{const [g,n]=sitProgress(s);
+  h+=`<div class="card"><span class="num">Situation ${s.id}</span><div class="em">${s.em}</div><h3>${s.t}</h3>${P.vi?`<div class="vi-t">🇻🇳 ${s.vi}</div>`:""}<div class="d">${s.d}</div><div class="prog">⭐ ${g}/${n} spoken well</div><button class="pri" data-a="open" data-n="${s.id}">START PRACTICE ▶</button></div>`});
+ h+=`<div class="card sp"><div class="em">⚡</div><h3>Quick Response Challenge</h3><div class="d">A surprise customer line. Answer fast! Timer: 5 or 10 seconds.</div><button class="pri" data-a="quick">START ⚡</button></div>
+ <div class="card sp2"><div class="em">🎲</div><h3>Random Role-play</h3><div class="d">A random situation and a short mission with no model answer.</div><button class="pri" data-a="random">SPIN 🎲</button></div></div>
+ <div style="text-align:center;margin-top:24px"><button data-a="resetAll">🗑️ Reset all progress</button></div>`;
+ return h;
+}
+function teacherBar(){
+ const s=T(V.sit);
+ return `<div class="teacher"><b style="background:none">👩‍🏫 Teacher:</b>
+ <button data-a="prevSit">◀ Previous</button>
+ <select id="selSit">${S.map(x=>`<option value="${x.id}" ${x.id===V.sit?"selected":""}>${x.id}. ${x.t}</option>`).join("")}</select>
+ <button data-a="nextSit">Next ▶</button>
+ <button class="${V.revealAll?"on":""}" data-a="revealAll">${V.revealAll?"🙈 Hide all answers":"👁 Show all answers"}</button>
+ <button data-a="resetSit">♻️ Reset this situation</button></div>`;
+}
+function sitHTML(){
+ const s=T(V.sit);
+ let h=teacherBar()+`<div class="tabs">
+ <button class="${V.mode==="learn"?"on":""}" data-a="mode" data-m="learn">📖 Mode 1: LEARN</button>
+ <button class="${V.mode==="guided"?"on":""}" data-a="mode" data-m="guided">💡 Mode 2: GUIDED SPEAKING</button>
+ <button class="${V.mode==="role"?"on":""}" data-a="mode" data-m="role">🎭 Mode 3: ROLE-PLAY CHALLENGE</button></div>
+ <div class="panel"><h2>${s.em} Situation ${s.id}: ${s.t}</h2>${P.vi?`<div class="vi-t">🇻🇳 ${s.vi}</div>`:""}<div class="sub">${s.d}</div>`;
+ if(s.id===7)h+=`<div class="warn">⚠️ Never say a dish is safe before you check with the kitchen. Warn about cross-contact. ${showVi("warn")?`<div class="vi-t">🇻🇳 Không bao giờ nói món ăn an toàn khi chưa hỏi bếp. Hãy cảnh báo nguy cơ nhiễm chéo.</div>`:""} ${vb("warn")}</div>`;
+ if(V.mode==="learn")h+=learnHTML(s);else h+=practiceHTML(s);
+ return h+"</div>";
+}
+const ING_VI={"shrimp":"tôm","rice paper":"bánh tráng","fresh rice vermicelli":"bún tươi","cucumber":"dưa leo","lettuce":"xà lách","herbs":"rau thơm","beef":"thịt bò","beef meatballs":"bò viên","fresh rice noodles":"bánh phở tươi","spring onions":"hành lá","spring onion":"hành lá","bean sprouts":"giá đỗ","basil":"húng quế","cilantro":"ngò rí","pork belly":"thịt ba chỉ","onion":"hành tây","ginger":"gừng","kimchi":"kim chi","butter":"bơ","eggs":"trứng","green apple":"táo xanh","raisins":"nho khô","cinnamon powder":"bột quế","fresh cream":"kem tươi","rum":"rượu rum","cocoa powder":"bột cacao","fresh milk":"sữa tươi","ribeye steak":"thịt bò ribeye","mashed potato":"khoai tây nghiền","rosemary sauce":"sốt hương thảo","spices":"gia vị","garlic":"tỏi","basil sauce":"sốt húng quế","bread":"bánh mì"};
+function dishPanel(){
+ return `<div class="phr" style="margin:10px 0">${DISHES.map((d,i)=>{const k="dish"+i,v=showVi(k);
+  return `<div class="dish"><h4>${d[0]} ${d[1]} ${sb(d[4],"s")} ${vb(k)}</h4>${v?`<div class="vi-t">🇻🇳 ${d[2]}</div>`:""}${d[3].map(x=>`<button class="ing" data-a="say" data-say="${esc(x)}" data-role="s" title="Listen" style="cursor:pointer;color:inherit;font-weight:600">${x}${v&&ING_VI[x]?` <span style="color:#c0397a">· ${ING_VI[x]}</span>`:""}</button>`).join("")}</div>`}).join("")}</div>`;
+}
+function learnHTML(s){
+ const items=s.dlg.map(norm);
+ let h=`<h3>Key phrases for the student</h3><div class="phr">${s.ph.map((p,i)=>`<div class="p">${fmt(p[0])} ${sb(p[0],"s")} ${vb("p"+s.id+i)}${viLine(p[1],"p"+s.id+i)}</div>`).join("")}</div>`;
+ h+=`<h3>Customer questions</h3><div class="phr">${s.q.map((p,i)=>`<div class="p" style="background:var(--pink)">${p[0]} ${sb(p[0],"c")} ${vb("q"+s.id+i)}${viLine(p[1],"q"+s.id+i)}</div>`).join("")}</div>`;
+ if(s.id===3)h+=`<h3>🍽️ Dishes on the buffet</h3>`+dishPanel();
+ h+=`<h3>Sample dialogue</h3><div class="row" style="margin:0 0 8px"><button class="yel" data-a="playDlg">▶ Play whole dialogue</button><button data-a="stopSpeak">⏹ Stop</button><button class="${V.revealAll?"on":""}" data-a="revealAll">${V.revealAll?"🙈 Hide Staff answers":"👁 Show Staff answers"}</button></div>`;
+ items.forEach((it,i)=>{const k="d"+s.id+i,open=V.revealAll||V.staff[k];
+  h+=`<div class="bub c"><div class="who">🙋 CUSTOMER</div>${it.c} ${sb(it.c,"c")} ${vb(k+"c")}${viLine(it.cv,k+"c")}</div>`;
+  h+= open?`<div class="bub s"><div class="who">🧑‍🍳 STAFF</div>${fmt(it.m)} ${sb(it.m,"s")} ${vb(k+"s")}${viLine(it.mv,k+"s")}</div>`
+   :`<div class="bub s hid" data-a="staff" data-k="${k}">🧑‍🍳 Staff answer hidden — click to show</div>`;
+ });
+ return h;
+}
+function curItems(s){return (V.mode==="guided"?s.dr:s.dlg).map(norm)}
+function hintHTML(it,forceStruct){
+ const struct=(P.diff==="easy"||V.mode==="role")?`<div style="margin-top:6px">📝 <b>${it.h}</b></div>`:"";
+ return `<div class="box hint">💡 Keywords: ${it.k.split("·").map(x=>`<span class="kw">${x.trim()}</span>`).join("")}${struct}</div>`;
+}
+function practiceHTML(s){
+ const items=curItems(s),n=items.length,g=V.mode==="guided"?"g":"d";
+ if(V.done)return `<div class="done">🎉 Well done!<br>You finished this role-play.<div class="row" style="justify-content:center"><button class="pri" data-a="again">🔄 Play again</button><button data-a="nextSit">Next situation ▶</button></div></div>`;
+ const i=Math.min(V.i,n-1),it=items[i],id=s.id+"-"+g+i,k="p"+id;
+ const showModel=V.model||V.revealAll,hintOn=V.hint||V.revealAll;
+ let h=`<div class="dots">${items.map((_,j)=>{const m=P.marks[s.id+"-"+g+j];return `<div class="dot ${j===i?"cur":""} ${m==="g"?"g":m==="a"?"a":""}"></div>`}).join("")}</div>
+ <div class="sub"><b style="background:none">Turn ${i+1} / ${n}</b> • ${V.mode==="guided"?"Guided Speaking — the student answers in English":"Role-play — no script. Teacher reads the customer line."}</div>`;
+ if(s.id===3)h+=`<button class="yel" data-a="dish">📋 ${V.dish?"Hide":"Show"} dish menu</button>${V.dish?dishPanel():""}`;
+ h+=`<div class="cust"><div class="av">🙋</div><div style="flex:1"><div class="who">CUSTOMER (Teacher)</div><div class="big">${it.c}</div>${viLine(it.cv,k+"c")}</div><div>${sb(it.c,"c")}<br>${vb(k+"c")}</div></div>
+ <div class="stu">🎤 ${V.mode==="guided"?"Student answers here":"Student answers (no script)"}</div>`;
+ if(V.mode==="guided"&&P.diff==="easy"&&!hintOn)h+=`<div style="margin:6px 0">Keywords: ${it.k.split("·").map(x=>`<span class="kw">${x.trim()}</span>`).join("")}</div>`;
+ if(hintOn)h+=hintHTML(it);
+ if(showModel)h+=`<div class="box model"><div class="who">✅ MODEL ANSWER</div><div class="big" style="font-size:26px">${fmt(it.m)}</div> ${sb(it.m,"s")} ${vb(k+"m")}${viLine(it.mv,k+"m")}</div>`;
+ h+=`<div class="row"><button class="yel" data-a="hint">${hintOn&&!V.revealAll?"🙈 HIDE HINT":"💡 SHOW HINT"}</button><button class="yel" data-a="model">${showModel&&!V.revealAll?"🙈 HIDE MODEL ANSWER":"✅ SHOW MODEL ANSWER"}</button><button data-a="try">🔄 TRY AGAIN</button></div>
+ <div class="row">${markBtns(id)}</div>
+ <div class="row"><button data-a="prev" ${i===0?"disabled":""}>◀ PREV</button><button class="pri" data-a="next">${i===n-1?(V.mode==="role"?"FINISH 🏁":"NEXT ▶"):"NEXT ▶"}</button></div>`;
+ return h;
+}
+
+/* ---- Quick ---- */
+function quickPool(){
+ let pool=[];const sel=V.q.sit;
+ S.forEach(s=>{if(sel&&s.id!==sel)return;s.dr.forEach(a=>pool.push(norm(a)));s.dlg.forEach(a=>pool.push(norm(a)))});
+ if(!sel)QX.forEach(a=>pool.push(norm(a)));
+ const seen={};return pool.filter(x=>seen[x.c]?false:(seen[x.c]=1));
+}
+function quickHTML(){
+ const q=V.q;
+ let h=`<div class="teacher"><b style="background:none">⚡ Timer:</b>
+ ${[0,5,10].map(d=>`<button class="${q.dur===d?"on":""}" data-a="qdur" data-d="${d}">${d?d+" sec":"Off"}</button>`).join("")}
+ <select id="qSit"><option value="0">All situations</option>${S.map(x=>`<option value="${x.id}" ${q.sit===x.id?"selected":""}>${x.id}. ${x.t}</option>`).join("")}</select></div>
+ <div class="panel"><h2>⚡ Quick Response Challenge</h2><div class="sub">A surprise customer line! The student answers quickly.</div>`;
+ if(!q.cur)return h+`<div class="done"><button class="pri" style="font-size:26px" data-a="qnext">▶ START</button></div></div>`;
+ const it=q.cur;
+ h+=`<div class="cust"><div class="av">🙋</div><div style="flex:1"><div class="who">CUSTOMER</div><div class="big">${it.c}</div>${viLine(it.cv,"qc")}</div><div>${sb(it.c,"c")}<br>${vb("qc")}</div></div>`;
+ if(q.dur){h+=`<div class="timer"><i id="tbar"></i></div><div class="tnum" id="tnum">${q.up?"⏰ Time's up!":Math.ceil(q.left)}</div>`}
+ h+=`<div class="stu">🎤 Student answers quickly!</div>`;
+ if(q.hint)h+=hintHTML(it);
+ if(q.ans)h+=`<div class="box model"><div class="who">✅ MODEL ANSWER</div><div class="big" style="font-size:26px">${fmt(it.m)}</div> ${sb(it.m,"s")} ${vb("qm")}${viLine(it.mv,"qm")}</div>`;
+ h+=`<div class="row"><button class="yel" data-a="qhint">💡 SHOW HINT</button><button class="yel" data-a="qans">✅ SHOW ANSWER</button><button class="pri" data-a="qnext">NEXT QUESTION ▶</button></div></div>`;
+ return h;
+}
+let tick=null;
+function updateTimer(){
+ const q=V.q,bar=$("#tbar"),num=$("#tnum");
+ if(bar&&q.dur){bar.style.width=Math.max(0,q.left/q.dur*100)+"%"}
+ if(num&&!q.up)num.textContent=Math.ceil(Math.max(q.left,0));
+}
+function qStartTimer(){
+ clearInterval(tick);const q=V.q;q.up=false;q.left=q.dur;
+ if(!q.dur)return;
+ tick=setInterval(()=>{q.left-=0.1;if(q.left<=0){q.left=0;q.up=true;clearInterval(tick);render();return}updateTimer()},100);
+}
+function qNext(){
+ const pool=quickPool();let r;
+ do{r=Math.floor(Math.random()*pool.length)}while(pool.length>1&&r===V.q.last);
+ V.q.last=r;V.q.cur=pool[r];V.q.hint=false;V.q.ans=false;V.q.vi=false;
+ qStartTimer();render();
+ if(P.auto)speak(V.q.cur.c,{role:"c"});
+}
+
+/* ---- Random ---- */
+function randomHTML(){
+ const r=V.r;
+ let h=`<div class="panel"><h2>🎲 Random Role-play</h2><div class="sub">A random situation and a short mission. No model answer is shown first.</div>`;
+ if(!r.cur)return h+`<div class="done"><button class="pri" style="font-size:26px" data-a="rspin">🎲 SPIN</button></div></div>`;
+ const c=r.cur,s=T(c.sit);
+ h+=`<div class="row"><span class="chip">${s.em} Situation ${s.id}: ${s.t}</span></div>
+ <div class="box" style="background:var(--pink);border:3px solid var(--pink2)"><div class="who">📋 YOUR MISSION</div><div class="big" style="font-size:25px">${c.en}</div> ${sb(c.en,"c")} ${vb("rt")}${viLine(c.vi,"rt")}</div>
+ <div class="stu">🎤 Student speaks (teacher is the customer)</div>`;
+ if(r.hint)h+=`<div class="box hint">💡 Keywords: ${c.k.split("·").map(x=>`<span class="kw">${x.trim()}</span>`).join("")}</div>`;
+ if(r.ans||V.revealAll)h+=`<div class="box model"><div class="who">✅ MODEL ANSWER</div><div class="big" style="font-size:24px">${c.m}</div> ${sb(c.m,"s")} ${vb("rm")}${viLine(c.mv,"rm")}</div>`;
+ h+=`<div class="row"><button class="yel" data-a="rhint">💡 SHOW HINT</button><button class="yel" data-a="rans">✅ SHOW MODEL ANSWER</button><button data-a="rtry">🔄 TRY AGAIN</button><button class="pri" data-a="rspin">🎲 NEW MISSION</button></div></div>`;
+ return h;
+}
+function rSpin(){
+ const all=[];S.forEach(s=>s.tk.forEach(t=>all.push({sit:s.id,en:t[0],vi:t[1],m:t[2],mv:t[3],k:t[4]})));
+ let n;do{n=Math.floor(Math.random()*all.length)}while(all.length>1&&n===V.r.last);
+ V.r.last=n;V.r.cur=all[n];V.r.hint=false;V.r.ans=false;render();
+}
+
+/* ============ EVENTS ============ */
+function go(sit,mode){V.page="sit";V.sit=sit;if(mode)V.mode=mode;V.i=P.idx[sit+V.mode]||0;V.hint=V.model=V.done=false;V.dish=false;stopSpeak();render();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-a]");if(!t||t.disabled)return;
+ const a=t.dataset.a,s=T(V.sit);
+ switch(a){
+ case"home":V.page="home";clearInterval(tick);stopSpeak();break;
+ case"quick":V.page="quick";stopSpeak();break;
+ case"random":V.page="random";stopSpeak();break;
+ case"open":go(+t.dataset.n,"learn");return;
+ case"mode":V.mode=t.dataset.m;V.i=P.idx[V.sit+V.mode]||0;V.hint=V.model=V.done=false;stopSpeak();break;
+ case"prevSit":go(V.sit===1?10:V.sit-1);return;
+ case"nextSit":go(V.sit===10?1:V.sit+1);return;
+ case"revealAll":V.revealAll=!V.revealAll;break;
+ case"resetSit":{if(!confirm("Reset this situation (marks and progress)?"))return;
+  Object.keys(P.marks).forEach(k=>{if(k.startsWith(V.sit+"-"))delete P.marks[k]});
+  delete P.idx[V.sit+"guided"];delete P.idx[V.sit+"role"];V.i=0;V.hint=V.model=V.done=false;V.revealAll=false;V.staff={};V.vi={};save();break}
+ case"resetAll":if(!confirm("Delete ALL progress?"))return;P.marks={};P.idx={};save();break;
+ case"say":speak(t.dataset.say,{slow:!!t.dataset.slow,role:t.dataset.role});return;
+ case"stopSpeak":stopSpeak();return;
+ case"playDlg":playDialogue(s.dlg.map(norm));return;
+ case"vi":V.vi[t.dataset.k]=!V.vi[t.dataset.k];break;
+ case"staff":V.staff[t.dataset.k]=true;break;
+ case"dish":V.dish=!V.dish;break;
+ case"hint":V.hint=!V.hint;break;
+ case"model":V.model=!V.model;break;
+ case"try":V.hint=V.model=false;stopSpeak();break;
+ case"mark":P.marks[t.dataset.id]=P.marks[t.dataset.id]===t.dataset.v?undefined:t.dataset.v;if(!P.marks[t.dataset.id])delete P.marks[t.dataset.id];save();break;
+ case"next":{const n=curItems(s).length;if(V.i>=n-1){if(V.mode==="role"){V.done=true}else V.i=0}else V.i++;V.hint=V.model=false;stopSpeak();P.idx[V.sit+V.mode]=V.done?0:V.i;save();
+  if(P.auto&&!V.done)setTimeout(()=>speak(curItems(s)[V.i].c,{role:"c"}),100);break}
+ case"prev":if(V.i>0)V.i--;V.hint=V.model=false;stopSpeak();P.idx[V.sit+V.mode]=V.i;save();break;
+ case"again":V.i=0;V.done=false;V.hint=V.model=false;P.idx[V.sit+V.mode]=0;save();break;
+ case"qdur":V.q.dur=+t.dataset.d;clearInterval(tick);if(V.q.cur)qStartTimer();break;
+ case"qnext":qNext();return;
+ case"qhint":V.q.hint=!V.q.hint;break;
+ case"qans":V.q.ans=!V.q.ans;break;
+ case"rspin":rSpin();return;
+ case"rhint":V.r.hint=!V.r.hint;break;
+ case"rans":V.r.ans=!V.r.ans;break;
+ case"rtry":V.r.hint=V.r.ans=false;stopSpeak();break;
+ }
+ render();
+});
+document.addEventListener("change",e=>{
+ const id=e.target.id;
+ if(id==="sVi")P.vi=e.target.checked;
+ else if(id==="sAcc")P.accent=e.target.value;
+ else if(id==="sRate")P.rate=e.target.value;
+ else if(id==="sDiff")P.diff=e.target.value;
+ else if(id==="sAuto")P.auto=e.target.checked;
+ else if(id==="selSit"){go(+e.target.value);return}
+ else if(id==="qSit"){V.q.sit=+e.target.value;V.q.cur=null;clearInterval(tick)}
+ else return;
+ save();render();
+});
+render();
+</script>
+</body>
+</html>
